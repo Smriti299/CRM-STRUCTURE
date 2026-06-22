@@ -1,0 +1,43 @@
+.licenses-page .table-header .table-row,
+.licenses-page .table-body .table-row {
+  grid-template-columns: 1.8fr 1.5fr 1.7fr 1.2fr 1.8fr 1.2fr 1.2fr 0.8fr;
+}
+
+.license-status-active {
+  background: #ecfdf5;
+  color: #10b981;
+}
+
+.license-status-expiring-soon {
+  background: #fffbeb;
+  color: #d97706;
+}
+
+.license-status-expired {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+@media (max-width: 1024px) {
+  .licenses-page .table-header .table-row,
+  .licenses-page .table-body .table-row {
+    grid-template-columns: 2fr 1.5fr 1.5fr 1.4fr 1fr;
+  }
+
+  .licenses-page .table-header .table-row > :nth-child(3),
+  .licenses-page .table-header .table-row > :nth-child(5),
+  .licenses-page .table-header .table-row > :nth-child(7),
+  .licenses-page .table-body .table-row > :nth-child(3),
+  .licenses-page .table-body .table-row > :nth-child(5),
+  .licenses-page .table-body .table-row > :nth-child(7) {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .licenses-page .table-body .table-row > :nth-child(3),
+  .licenses-page .table-body .table-row > :nth-child(5),
+  .licenses-page .table-body .table-row > :nth-child(7) {
+    display: flex;
+  }
+}

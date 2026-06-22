@@ -1,8 +1,8 @@
-import { FaBullseye, FaChartLine, FaUserPlus, FaUsers } from "react-icons/fa";
+import { FaBullseye, FaChartLine, FaClock, FaIdCard, FaTimesCircle, FaUserPlus, FaUsers } from "react-icons/fa";
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 import "../styles/Dashboard.css";
 
-const Dashboard = ({ customers = [], activities = [] }) => {
+const Dashboard = ({ customers = [], licenses = [], activities = [] }) => {
   const total = customers.length;
   const activeCount = customers.filter((customer) => customer.status === "Active").length;
   const leadCount = customers.filter((customer) => customer.status === "Lead").length;
@@ -21,6 +21,10 @@ const Dashboard = ({ customers = [], activities = [] }) => {
 
   const visiblePieData = pieData.filter((entry) => entry.value > 0);
   const totalCustomers = pieData.reduce((sum, entry) => sum + entry.value, 0);
+  const totalLicenses = licenses.length;
+  const activeLicenses = licenses.filter((license) => license.status === "Active").length;
+  const expiringSoonLicenses = licenses.filter((license) => license.status === "Expiring Soon").length;
+  const expiredLicenses = licenses.filter((license) => license.status === "Expired").length;
 
   const renderTooltip = ({ active, payload }) => {
     if (!active || !payload?.length) {
@@ -83,6 +87,46 @@ const Dashboard = ({ customers = [], activities = [] }) => {
             </div>
           </div>
           <h2>{currentRate}%</h2>
+        </div>
+
+        <div className="stat-card">
+          <div className="stat-header">
+            <p>Total Licenses</p>
+            <div className="icon-box blue">
+              <FaIdCard />
+            </div>
+          </div>
+          <h2>{totalLicenses}</h2>
+        </div>
+
+        <div className="stat-card">
+          <div className="stat-header">
+            <p>Active Licenses</p>
+            <div className="icon-box green">
+              <FaBullseye />
+            </div>
+          </div>
+          <h2>{activeLicenses}</h2>
+        </div>
+
+        <div className="stat-card">
+          <div className="stat-header">
+            <p>Expiring Soon</p>
+            <div className="icon-box orange">
+              <FaClock />
+            </div>
+          </div>
+          <h2>{expiringSoonLicenses}</h2>
+        </div>
+
+        <div className="stat-card">
+          <div className="stat-header">
+            <p>Expired Licenses</p>
+            <div className="icon-box purple">
+              <FaTimesCircle />
+            </div>
+          </div>
+          <h2>{expiredLicenses}</h2>
         </div>
       </div>
 

@@ -1,0 +1,8 @@
+
+> crm-backend@1.0.0 start
+> node src/server.js
+
+MongoDB connected
+Server running on http://localhost:5000
+[0mGET /api/health [32m200[0m 4.634 ms - 46[0m
+[0mGET /api/licenses [33m401[0m 0.902 ms - 26[0m

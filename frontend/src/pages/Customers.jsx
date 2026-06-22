@@ -167,6 +167,8 @@ const Customers = ({ customers, onDelete, canEdit, canViewImports }) => {
 };
 
 const CustomerRow = ({ customer, onDelete, canEdit }) => {
+   
+  console.log(customer);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef(null);
   const navigate = useNavigate();
@@ -215,7 +217,7 @@ const CustomerRow = ({ customer, onDelete, canEdit }) => {
       </div>
       <div>
         <span className="card-label">Assigned</span>
-        <span className="row-subtext">{customer.assigned || "—"}</span>
+        <span className="row-subtext">{ customer.assigned ||customer.assignedTo?.fullName|| "—"}</span>
       </div>
 
       {canEdit ? (
